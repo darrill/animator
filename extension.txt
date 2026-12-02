@@ -1,0 +1,26 @@
+Describe your extension(s) here before implementing them.
+Extension: Table Tennis Rally Animator
+
+I play table tennis, so I extended Animator to draw and animate table tennis
+rallies, seen from the side of the table. The original app only draws straight
+black lines, which can't show how a ball really travels. I added new
+constructors that user code can call, without changing Point, Line, or Path,
+so all existing drawings and tests still work:
+
+1. Rgb(r, g, b): a color, since the language has no strings.
+2. ColorLine(start, end, color) and Circle(center, radius, color): colored
+   lines and circles, used for the table, net, legs, and bounce marks.
+3. Arc(start, end, height, color): the flight of the ball as a smooth curve
+   that rises `height` units above the line between two points. A large height
+   is a slow lob; a small one is a flat, fast drive.
+4. SpinArc(start, end, height, spin, color): an arc shaped by spin. Positive
+   spin is topspin: the ball peaks late and dives sharply onto the table.
+   Negative spin is backspin: the ball peaks early and floats. These are drawn
+   as quadratic Bezier curves sampled into many points, so the animation
+   reveals them like a ball moving through the air.
+
+I also added a "rally" drawing to the library. It draws the table and net,
+then animates a rally where each shot starts where the previous one bounced,
+alternating sides with different depths, heights, and spins, and leaves a
+red bounce mark where the ball lands. The shape slider sets how many shots the
+rally lasts, so sliding it lengthens or shortens the point.

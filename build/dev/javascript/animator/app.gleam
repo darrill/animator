@@ -21,13 +21,13 @@ import shape.{type Path}
 
 /// Your app's public address, once you've deployed it in Problem 13, such as
 /// "https://your-username.github.io/animator/".
-pub const public_url = ""
+pub const public_url = "https://darrill.github.io/animator/"
 
 /// Set to True if you would like your app's URL included in the course gallery.
 pub const include_app_in_gallery = False
 
 /// A link to your video from Problem 14, which anyone with the link can watch.
-pub const video_url = ""
+pub const video_url = "https://drive.google.com/file/d/1TRWFRIqdH10kNSq8GfMfmbHE6qQFgxce/view"
 
 /// Set to True if you would like your video included in the course gallery.
 pub const include_video_in_gallery = False
@@ -183,7 +183,7 @@ fn save(library: data.Library) -> Effect(Msg) {
 fn draw(paths: List(Path)) -> Effect(Msg) {
   effect.from(fn(_dispatch) {
     paths
-    |> list.map(render.render_path(_, "black"))
+    |> list.map(render.render_path(_, "white"))
     |> render.set_drawing
   })
 }
@@ -220,8 +220,10 @@ pub fn view(model: Model) -> Element(Msg) {
 fn view_anim(model: Model) -> Element(Msg) {
   html.div([attr.class("canvas-area")], [
     view_reveal_code(model),
-    view_drawing_select(model),
-    view_sliders(model),
+    html.div([attr.class("controls")], [
+      view_drawing_select(model),
+      view_sliders(model),
+    ]),
     html.canvas([attr.id("animation-canvas"), attr.class("canvas")]),
     html.pre([attr.class("output")], [html.text(model.output)]),
   ])

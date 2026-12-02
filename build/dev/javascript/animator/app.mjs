@@ -115,7 +115,7 @@ const default_code = "fn draw(shape_slider: Int) -> List(Path) {\n  [Path(Line(P
  * Your app's public address, once you've deployed it in Problem 13, such as
  * "https://your-username.github.io/animator/".
  */
-export const public_url = "";
+export const public_url = "https://darrill.github.io/animator/";
 
 /**
  * Set to True if you would like your app's URL included in the course gallery.
@@ -125,7 +125,7 @@ export const include_app_in_gallery = false;
 /**
  * A link to your video from Problem 14, which anyone with the link can watch.
  */
-export const video_url = "";
+export const video_url = "https://drive.google.com/file/d/1TRWFRIqdH10kNSq8GfMfmbHE6qQFgxce/view";
 
 /**
  * Set to True if you would like your video included in the course gallery.
@@ -180,7 +180,7 @@ function draw(paths) {
       let _pipe = paths;
       let _pipe$1 = $list.map(
         _pipe,
-        (_capture) => { return $render.render_path(_capture, "black"); },
+        (_capture) => { return $render.render_path(_capture, "white"); },
       );
       return $render.set_drawing(_pipe$1);
     },
@@ -533,23 +533,26 @@ function view_anim(model) {
     listPrepend(
       view_reveal_code(model),
       listPrepend(
-        view_drawing_select(model),
-        listPrepend(
-          view_sliders(model),
+        $html.div(
+          listPrepend($attr.class$("controls"), $List$Empty$const),
           listPrepend(
-            $html.canvas(
-              listPrepend(
-                $attr.id("animation-canvas"),
-                listPrepend($attr.class$("canvas"), $List$Empty$const),
-              ),
-            ),
+            view_drawing_select(model),
+            listPrepend(view_sliders(model), $List$Empty$const),
+          ),
+        ),
+        listPrepend(
+          $html.canvas(
             listPrepend(
-              $html.pre(
-                listPrepend($attr.class$("output"), $List$Empty$const),
-                listPrepend($html.text(model.output), $List$Empty$const),
-              ),
-              $List$Empty$const,
+              $attr.id("animation-canvas"),
+              listPrepend($attr.class$("canvas"), $List$Empty$const),
             ),
+          ),
+          listPrepend(
+            $html.pre(
+              listPrepend($attr.class$("output"), $List$Empty$const),
+              listPrepend($html.text(model.output), $List$Empty$const),
+            ),
+            $List$Empty$const,
           ),
         ),
       ),
@@ -586,15 +589,15 @@ export function main() {
       "let_assert",
       FILEPATH,
       "app",
-      300,
+      302,
       "main",
       "Pattern match failed, no pattern matched the value.",
       {
         value: $,
-        start: 9395,
-        end: 9444,
-        pattern_start: 9406,
-        pattern_end: 9411
+        start: 9553,
+        end: 9602,
+        pattern_start: 9564,
+        pattern_end: 9569
       }
     )
   }

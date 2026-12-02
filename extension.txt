@@ -24,3 +24,8 @@ then animates a rally where each shot starts where the previous one bounced,
 alternating sides with different depths, heights, and spins, and leaves a
 red bounce mark where the ball lands. The shape slider sets how many shots the
 rally lasts, so sliding it lengthens or shortens the point.
+
+In my video, I demonstrate the extension with a new "spin drill" drawing, where
+five shots from the same spot, where the shape slider controls the spin.
+Sliding it from 0 to 100 changes the arcs from heavy backspin, which floats
+and peaks early, to heavy topspin, which peaks late and dives onto the table.
